@@ -1,19 +1,35 @@
 # Photo credits — ICU TaskLog media layer
 
-All images licensed under the Pexels License (free for commercial use, modification allowed, attribution not required but given here). All images were cropped/duotone-processed locally with ImageMagick; no patient identifiers, faces, wristbands, or readable screens appear in any image.
+All images are licensed under the Pexels License (free for commercial use, modification allowed, attribution not required but recorded here). Every image was cropped and duotone-processed locally with ImageMagick and is bundled in `public/photos/` — nothing is loaded from a CDN, so the offline nurse flow is unaffected.
 
-| File | Source photo | Photographer | License |
+No patient identifiers appear in any image: no faces, no wristbands, no patient records, and no readable patient screens. The monitor screen in `d-monitor.jpg` is only used as a 48 px thumbnail, where its digits are not legible.
+
+| Source photo | Photographer | License | Used as |
 |---|---|---|---|
-| `a-corridor-night.jpg` + duotone crops | [Black chairs on a dark hallway](https://www.pexels.com/photo/black-chairs-on-a-dark-hallway-10450996/) | Pexels (contributor) | Pexels License |
-| `b-hands-writing.jpg` + duotone banner | [Close-up of gloved hand writing on clipboard](https://www.pexels.com/photo/close-up-of-gloved-hand-writing-on-clipboard-39901223/) | Pexels (contributor) | Pexels License |
-| `c-linen.jpg` + duotone thumb | [Close-up of white sheets on bed](https://www.pexels.com/photo/close-up-of-white-sheets-on-bed-15410912/) | Pexels (contributor) | Pexels License |
-| `d-monitor.jpg` + duotone thumb | [Hospital monitor displaying heart rate](https://www.pexels.com/photo/hospital-monitor-displaying-heart-rate-6291261/) | Pexels (contributor) | Pexels License |
-| `e-dawn-corridor.jpg` + duotone banner | [Bright hospital corridor with windows](https://www.pexels.com/photo/bright-hospital-corridor-with-windows-37036967/) | Pexels (contributor) | Pexels License |
-| `f-med-tray.jpg` + duotone thumb | [Faceless doctor with pills in hands](https://www.pexels.com/photo/faceless-doctor-with-pills-in-hands-4021811/) | Pexels (contributor) | Pexels License |
+| [Black chairs on a dark hallway](https://www.pexels.com/photo/black-chairs-on-a-dark-hallway-10450996/) | Pexels contributor | Pexels License | `a-corridor-night.jpg` (source, currently unused) |
+| [Close-up of gloved hand writing on clipboard](https://www.pexels.com/photo/close-up-of-gloved-hand-writing-on-clipboard-39901223/) | Pexels contributor | Pexels License | `b-banner.jpg`, `b-thumb.jpg` |
+| [Close-up of white sheets on bed](https://www.pexels.com/photo/close-up-of-white-sheets-on-bed-15410912/) | Pexels contributor | Pexels License | `c-banner.jpg`, `c-thumb.jpg` |
+| [Hospital monitor displaying heart rate](https://www.pexels.com/photo/hospital-monitor-displaying-heart-rate-6291261/) | Pexels contributor | Pexels License | `d-thumb.jpg` |
+| [Bright hospital corridor with windows](https://www.pexels.com/photo/bright-hospital-corridor-with-windows-37036967/) | Pexels contributor | Pexels License | `e-hero-portrait.jpg`, `e-banner.jpg` |
+| [Faceless doctor with pills in hands](https://www.pexels.com/photo/faceless-doctor-with-pills-in-hands-4021811/) | Pexels contributor | Pexels License | `f-thumb.jpg` |
 
-Processing notes:
-- All sources downloaded at `w=1600` JPEG, then cropped to hero-portrait (1600x2000), hero-landscape (1600x1000), banner (1600x500), and thumb (480x480).
-- Duotone variants: ink `#0b172a` (shadows) → teal `#cfeee9` (highlights).
-- `d-monitor.jpg` heart-rate digits are below readability threshold at banner/thumb sizes.
+## Processing
 
-Total assets: ~1.8 MB.
+- Sources downloaded at `w=1600` JPEG, then centre-cropped to hero portrait (1280×1600), banner (1600×500) and thumb (480×480).
+- Duotone: grayscale, then a `#08121f` → `#cdeee7` colour lookup table. This keeps the photo inside the ink/teal palette instead of fighting it.
+- Output is progressive JPEG at quality 82, metadata stripped. Total shipped image weight is about 440 KB.
+
+## Where each image appears
+
+| Placement | File |
+|---|---|
+| `/login` left hero panel | `e-hero-portrait.jpg` |
+| `/shift-start` top banner | `e-banner.jpg` |
+| `/handover` right column banner | `b-banner.jpg` |
+| `/summary` banner above the stat cards | `c-banner.jpg` |
+| `/me` profile card background | `f-thumb.jpg` |
+| `/tasks` empty state | `c-thumb.jpg` |
+| `/handover` empty state | `b-thumb.jpg` |
+| `/head/units` empty states | `d-thumb.jpg` |
+
+Photos never appear inside dense working lists (`/tasks` rows, `/plan`, `/head/shifts`, `/head/export`, `/head/review`) or inside forms.

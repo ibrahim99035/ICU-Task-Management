@@ -156,7 +156,7 @@ export default function HandoverPage() {
         <EmptyState
           icon={
             <Image
-              src="/photos/b-duotone-thumb.jpg"
+              src="/photos/b-thumb.jpg"
               alt=""
               width={48}
               height={48}
@@ -230,14 +230,14 @@ export default function HandoverPage() {
             )}
           </div>
 
-          <div className="mb-3">
+          <div className="relative mb-3 h-32 overflow-hidden rounded-2xl sm:h-36">
             <Image
-              src="/photos/b-duotone-banner.jpg"
+              src="/photos/b-banner.jpg"
               alt=""
-              style={{ width: "100%", height: 160 }}
-              className="object-cover rounded-2xl"
+              fill
+              className="object-cover"
               priority
-              sizes="100vw"
+              sizes="(max-width: 1024px) 100vw, 420px"
             />
           </div>
 

@@ -134,14 +134,14 @@ function SummaryInner() {
         </div>
       ) : null}
 
-      <div className="mb-4">
+      <div className="relative mb-4 h-32 overflow-hidden rounded-2xl sm:h-40">
         <Image
-          src="/photos/e-duotone-banner.jpg"
+          src="/photos/c-banner.jpg"
           alt=""
-          style={{ width: "100%", height: 160 }}
-          className="object-cover rounded-2xl"
+          fill
+          className="object-cover"
           priority
-          sizes="100vw"
+          sizes="(max-width: 1024px) 100vw, 900px"
         />
       </div>
 

@@ -255,7 +255,7 @@ function TasksInner() {
           <EmptyState
             icon={
               <Image
-                src="/photos/c-duotone-thumb.jpg"
+                src="/photos/c-thumb.jpg"
                 alt=""
                 width={48}
                 height={48}

@@ -106,32 +106,36 @@ export default function MePage() {
     <AppShell title="Me" subtitle="Profile, shift history and privacy" activeOverride="/me">
       <div className="grid gap-4 lg:grid-cols-[1.2fr_1fr]">
         <div className="space-y-4">
-          <section className="card overflow-hidden relative">
-            <Image
-              src="/photos/f-duotone-thumb.jpg"
-              alt=""
-              className="absolute inset-0 w-full h-full object-cover opacity-50 -z-10"
-              priority
-              sizes="100vw"
-            />
-            <div className="relative bg-ink/85 p-5 text-white">
-              <div className="flex items-center gap-3">
-                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white/10 text-lg font-bold text-teal-200">
-                  {initials(user.displayName)}
-                </span>
-                <div>
-                  <h1 className="text-xl font-extrabold tracking-tight">{user.displayName}</h1>
-                  <p className="text-xs text-white/60">@{user.username} · {user.role === "head_nurse" ? "Head nurse" : "Nurse"}</p>
+          <section className="card overflow-hidden">
+            <div className="relative overflow-hidden bg-ink p-5 text-white">
+              <Image
+                src="/photos/f-thumb.jpg"
+                alt=""
+                fill
+                className="object-cover"
+                priority
+                sizes="(max-width: 1024px) 100vw, 520px"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-ink/95 via-ink/70 to-ink/25" aria-hidden />
+              <div className="relative">
+                <div className="flex items-center gap-3">
+                  <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white/10 text-lg font-bold text-teal-200">
+                    {initials(user.displayName)}
+                  </span>
+                  <div>
+                    <h1 className="text-xl font-extrabold tracking-tight">{user.displayName}</h1>
+                    <p className="text-xs text-white/60">@{user.username} · {user.role === "head_nurse" ? "Head nurse" : "Nurse"}</p>
+                  </div>
                 </div>
-              </div>
-              <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
-                <div className="rounded-xl border border-white/10 bg-white/5 p-2.5">
-                  <p className="text-white/50">Participant code</p>
-                  <p className="mt-0.5 font-mono text-sm font-bold text-teal-200">{user.participantCode}</p>
-                </div>
-                <div className="rounded-xl border border-white/10 bg-white/5 p-2.5">
-                  <p className="text-white/50">This device</p>
-                  <p className="mt-0.5 text-sm font-bold">{pending ? `${pending} pending` : "Synced"}</p>
+                <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
+                  <div className="rounded-xl border border-white/10 bg-white/5 p-2.5">
+                    <p className="text-white/50">Participant code</p>
+                    <p className="mt-0.5 font-mono text-sm font-bold text-teal-200">{user.participantCode}</p>
+                  </div>
+                  <div className="rounded-xl border border-white/10 bg-white/5 p-2.5">
+                    <p className="text-white/50">This device</p>
+                    <p className="mt-0.5 text-sm font-bold">{pending ? `${pending} pending` : "Synced"}</p>
+                  </div>
                 </div>
               </div>
             </div>

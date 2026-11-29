@@ -313,7 +313,7 @@ export default function HeadUnitsPage() {
                 <EmptyState
                   icon={
                     <Image
-                      src="/photos/d-duotone-thumb.jpg"
+                      src="/photos/d-thumb.jpg"
                       alt=""
                       width={48}
                       height={48}
@@ -334,7 +334,7 @@ export default function HeadUnitsPage() {
               <EmptyState
                 icon={
                   <Image
-                    src="/photos/d-duotone-thumb.jpg"
+                    src="/photos/d-thumb.jpg"
                     alt=""
                     width={48}
                     height={48}

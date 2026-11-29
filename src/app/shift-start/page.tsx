@@ -132,14 +132,14 @@ export default function ShiftStartPage() {
       subtitle="Choose your unit and shift type. The agreed task list loads automatically."
       backHref="/tasks"
     >
-      <div className="mb-4">
+      <div className="relative mb-4 h-28 overflow-hidden rounded-2xl sm:h-36">
         <Image
-          src="/photos/e-duotone-banner.jpg"
+          src="/photos/e-banner.jpg"
           alt=""
-          style={{ width: "100%", height: 200 }}
-          className="object-cover rounded-2xl"
+          fill
+          className="object-cover"
           priority
-          sizes="100vw"
+          sizes="(max-width: 1024px) 100vw, 900px"
         />
       </div>
       <div className="grid gap-4 lg:grid-cols-[1.35fr_1fr]">
