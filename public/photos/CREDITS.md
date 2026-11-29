@@ -6,12 +6,12 @@ No patient identifiers appear in any image: no faces, no wristbands, no patient 
 
 | Source photo | Photographer | License | Used as |
 |---|---|---|---|
-| [Black chairs on a dark hallway](https://www.pexels.com/photo/black-chairs-on-a-dark-hallway-10450996/) | Pexels contributor | Pexels License | `a-corridor-night.jpg` (source, currently unused) |
-| [Close-up of gloved hand writing on clipboard](https://www.pexels.com/photo/close-up-of-gloved-hand-writing-on-clipboard-39901223/) | Pexels contributor | Pexels License | `b-banner.jpg`, `b-thumb.jpg` |
-| [Close-up of white sheets on bed](https://www.pexels.com/photo/close-up-of-white-sheets-on-bed-15410912/) | Pexels contributor | Pexels License | `c-banner.jpg`, `c-thumb.jpg` |
-| [Hospital monitor displaying heart rate](https://www.pexels.com/photo/hospital-monitor-displaying-heart-rate-6291261/) | Pexels contributor | Pexels License | `d-thumb.jpg` |
-| [Bright hospital corridor with windows](https://www.pexels.com/photo/bright-hospital-corridor-with-windows-37036967/) | Pexels contributor | Pexels License | `e-hero-portrait.jpg`, `e-banner.jpg` |
-| [Faceless doctor with pills in hands](https://www.pexels.com/photo/faceless-doctor-with-pills-in-hands-4021811/) | Pexels contributor | Pexels License | `f-thumb.jpg` |
+| [Black chairs on a dark hallway](https://www.pexels.com/photo/black-chairs-on-a-dark-hallway-10450996/) | Pexels contributor | Pexels License | `a-corridor-night.jpg` (`/head/shift` right column banner) |
+| [Close-up of gloved hand writing on clipboard](https://www.pexels.com/photo/close-up-of-gloved-hand-writing-on-clipboard-39901223/) | Pexels contributor | Pexels License | `b-banner.jpg`, `b-thumb.jpg`, `b-hands-writing.jpg` |
+| [Close-up of white sheets on bed](https://www.pexels.com/photo/close-up-of-white-sheets-on-bed-15410912/) | Pexels contributor | Pexels License | `c-banner.jpg`, `c-thumb.jpg`, `c-linen.jpg` |
+| [Hospital monitor displaying heart rate](https://www.pexels.com/photo/hospital-monitor-displaying-heart-rate-6291261/) | Pexels contributor | Pexels License | `d-thumb.jpg`, `d-monitor.jpg` |
+| [Bright hospital corridor with windows](https://www.pexels.com/photo/bright-hospital-corridor-with-windows-37036967/) | Pexels contributor | Pexels License | `e-hero-portrait.jpg`, `e-banner.jpg`, `e-dawn-corridor.jpg` |
+| [Faceless doctor with pills in hands](https://www.pexels.com/photo/faceless-doctor-with-pills-in-hands-4021811/) | Pexels contributor | Pexels License | `f-thumb.jpg`, `f-med-tray.jpg` |
 
 ## Processing
 
@@ -31,5 +31,11 @@ No patient identifiers appear in any image: no faces, no wristbands, no patient 
 | `/tasks` empty state | `c-thumb.jpg` |
 | `/handover` empty state | `b-thumb.jpg` |
 | `/head/units` empty states | `d-thumb.jpg` |
+| `/head/shift` left column banner | `c-linen.jpg` |
+| `/head/shift` right column banner | `a-corridor-night.jpg` |
+| `/review-deferred` empty state | `b-hands-writing.jpg` |
+| `/privacy` right column banner | `e-dawn-corridor.jpg` |
+| `/summary` empty state icon | `d-monitor.jpg` |
+| `/summary` right column banner | `f-med-tray.jpg` |
 
 Photos never appear inside dense working lists (`/tasks` rows, `/plan`, `/head/shifts`, `/head/export`, `/head/review`) or inside forms.

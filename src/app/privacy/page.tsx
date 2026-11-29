@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { AppShell } from "@/components/app-shell";
 import { InlineAlert } from "@/components/ui";
 import { Database, Eye, LockKeyhole, ShieldCheck, Smartphone, Trash2, UserRound } from "lucide-react";
@@ -71,6 +72,16 @@ export default function PrivacyPage() {
         </div>
 
         <div className="space-y-3">
+          <div className="relative mb-3 h-32 overflow-hidden rounded-2xl sm:h-36">
+            <Image
+              src="/photos/e-dawn-corridor.jpg"
+              alt=""
+              fill
+              className="object-cover"
+              priority
+              sizes="(max-width: 1024px) 100vw, 420px"
+            />
+          </div>
           <section className="card p-5">
             <h2 className="flex items-center gap-2 text-sm font-bold text-ink">
               <LockKeyhole className="h-4 w-4" /> Access and security

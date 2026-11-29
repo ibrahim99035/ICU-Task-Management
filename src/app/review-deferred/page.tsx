@@ -1,9 +1,10 @@
 "use client";
 
 import { Suspense, useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { ArrowRight, CalendarClock, CheckCheck, Clock3, Info, Loader2 } from "lucide-react";
+import { ArrowRight, CheckCheck, Clock3, Info, Loader2 } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { EmptyState, InlineAlert, Spinner, TierBadge } from "@/components/ui";
 import type { RescheduleProposal } from "@/domain";
@@ -90,7 +91,15 @@ function ReviewInner() {
     return (
       <AppShell title="Review deferrals" subtitle="No pending proposals" backHref="/tasks">
         <EmptyState
-          icon={<CalendarClock className="h-6 w-6" />}
+          icon={
+            <Image
+              src="/photos/b-hands-writing.jpg"
+              alt=""
+              width={48}
+              height={48}
+              className="object-cover rounded-xl opacity-90"
+            />
+          }
           title="Nothing waiting for a new time"
           body="Deferred tier 3–4 tasks appear here after an emergency ends. Tier 1–2 tasks are never deferred."
           action={<Link href="/tasks" className="btn-primary">Back to tasks</Link>}
