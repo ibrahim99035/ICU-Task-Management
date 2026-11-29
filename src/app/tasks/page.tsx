@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
@@ -252,7 +253,15 @@ function TasksInner() {
           ))
         ) : (
           <EmptyState
-            icon={<Search className="h-6 w-6" />}
+            icon={
+              <Image
+                src="/photos/c-duotone-thumb.jpg"
+                alt=""
+                width={48}
+                height={48}
+                className="object-cover rounded-xl opacity-90"
+              />
+            }
             title={filter === "done" ? "No completed tasks yet" : "Nothing in this view"}
             body={
               filter === "deferred"

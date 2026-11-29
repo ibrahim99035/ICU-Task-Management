@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
   ArrowRight,
@@ -131,6 +132,16 @@ export default function ShiftStartPage() {
       subtitle="Choose your unit and shift type. The agreed task list loads automatically."
       backHref="/tasks"
     >
+      <div className="mb-4">
+        <Image
+          src="/photos/e-duotone-banner.jpg"
+          alt=""
+          style={{ width: "100%", height: 200 }}
+          className="object-cover rounded-2xl"
+          priority
+          sizes="100vw"
+        />
+      </div>
       <div className="grid gap-4 lg:grid-cols-[1.35fr_1fr]">
         <div className="space-y-4">
           {existing ? (

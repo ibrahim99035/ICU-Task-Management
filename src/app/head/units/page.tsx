@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
   Archive,
@@ -310,7 +311,15 @@ export default function HeadUnitsPage() {
             ) : (
               <div className="p-4">
                 <EmptyState
-                  icon={<Building2 className="h-6 w-6" />}
+                  icon={
+                    <Image
+                      src="/photos/d-duotone-thumb.jpg"
+                      alt=""
+                      width={48}
+                      height={48}
+                      className="object-cover rounded-xl opacity-90"
+                    />
+                  }
                   title="No units yet"
                   body="Create the first unit, then assign nurses to it."
                 />
@@ -323,7 +332,15 @@ export default function HeadUnitsPage() {
           {!selected ? (
             <section className="card p-6">
               <EmptyState
-                icon={<Building2 className="h-6 w-6" />}
+                icon={
+                  <Image
+                    src="/photos/d-duotone-thumb.jpg"
+                    alt=""
+                    width={48}
+                    height={48}
+                    className="object-cover rounded-xl opacity-90"
+                  />
+                }
                 title="Select a unit"
                 body="Choose a unit to edit its details and nurse assignments."
               />

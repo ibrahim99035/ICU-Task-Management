@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
@@ -132,6 +133,17 @@ function SummaryInner() {
           </InlineAlert>
         </div>
       ) : null}
+
+      <div className="mb-4">
+        <Image
+          src="/photos/e-duotone-banner.jpg"
+          alt=""
+          style={{ width: "100%", height: 160 }}
+          className="object-cover rounded-2xl"
+          priority
+          sizes="100vw"
+        />
+      </div>
 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <StatCard label="Direct care" value={formatMinutes(summary.directCareMin)} hint="Timed task minutes" tone="teal" icon={<Timer className="h-4 w-4" />} />

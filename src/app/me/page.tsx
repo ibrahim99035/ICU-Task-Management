@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -105,8 +106,15 @@ export default function MePage() {
     <AppShell title="Me" subtitle="Profile, shift history and privacy" activeOverride="/me">
       <div className="grid gap-4 lg:grid-cols-[1.2fr_1fr]">
         <div className="space-y-4">
-          <section className="card overflow-hidden">
-            <div className="bg-ink p-5 text-white">
+          <section className="card overflow-hidden relative">
+            <Image
+              src="/photos/f-duotone-thumb.jpg"
+              alt=""
+              className="absolute inset-0 w-full h-full object-cover opacity-50 -z-10"
+              priority
+              sizes="100vw"
+            />
+            <div className="relative bg-ink/85 p-5 text-white">
               <div className="flex items-center gap-3">
                 <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white/10 text-lg font-bold text-teal-200">
                   {initials(user.displayName)}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -153,7 +154,15 @@ export default function HandoverPage() {
     >
       {tasks.length === 0 ? (
         <EmptyState
-          icon={<ClipboardCheck className="h-6 w-6" />}
+          icon={
+            <Image
+              src="/photos/b-duotone-thumb.jpg"
+              alt=""
+              width={48}
+              height={48}
+              className="object-cover rounded-xl opacity-90"
+            />
+          }
           title="No tasks on this shift"
           body="Start a shift to create the agreed staff-nurse task list."
           action={<Link className="btn-primary" href="/shift-start">Start shift</Link>}
@@ -219,6 +228,17 @@ export default function HandoverPage() {
                 </button>
               </div>
             )}
+          </div>
+
+          <div className="mb-3">
+            <Image
+              src="/photos/b-duotone-banner.jpg"
+              alt=""
+              style={{ width: "100%", height: 160 }}
+              className="object-cover rounded-2xl"
+              priority
+              sizes="100vw"
+            />
           </div>
 
           <div className="space-y-3">
