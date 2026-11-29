@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
   AlertCircle,
@@ -115,6 +116,14 @@ export default function LoginPage() {
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[1.05fr_1fr]">
       <section className="relative overflow-hidden bg-ink px-6 py-8 text-white sm:px-10 lg:flex lg:flex-col lg:justify-between lg:py-12">
+          <Image
+            src="/photos/a-duotone-hero-portrait.jpg"
+            alt=""
+            fill
+            className="object-cover opacity-75 -z-10"
+            priority
+            sizes="(max-width: 768px) 100vw, 50vw"
+          />
         <div className="grain absolute inset-0 opacity-40" aria-hidden />
         <div className="relative flex items-center gap-3">
           <Logo size={44} light />
