@@ -74,7 +74,7 @@ export default function PrivacyPage() {
         <div className="space-y-3">
           <div className="relative mb-3 h-32 overflow-hidden rounded-2xl sm:h-36">
             <Image
-              src="/photos/e-dawn-corridor.jpg"
+              src="/photos/a-banner.jpg"
               alt=""
               fill
               className="object-cover"

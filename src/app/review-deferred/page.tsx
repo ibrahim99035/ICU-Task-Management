@@ -93,7 +93,7 @@ function ReviewInner() {
         <EmptyState
           icon={
             <Image
-              src="/photos/b-hands-writing.jpg"
+              src="/photos/b-thumb.jpg"
               alt=""
               width={48}
               height={48}

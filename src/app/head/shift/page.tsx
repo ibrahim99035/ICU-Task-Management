@@ -1,7 +1,6 @@
 "use client";
 
 import { Suspense, useEffect, useMemo, useState } from "react";
-import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
@@ -140,17 +139,6 @@ function ShiftInner() {
         ) : null
       }
     >
-      <div className="relative mb-4 h-32 overflow-hidden rounded-2xl sm:h-40">
-        <Image
-          src="/photos/c-linen.jpg"
-          alt=""
-          fill
-          className="object-cover"
-          priority
-          sizes="(max-width: 1024px) 100vw, 900px"
-        />
-      </div>
-
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <StatCard label="Completion" value={summary ? formatPercent(summary.completionRate) : "—"} hint={`${summary?.tasksDone ?? 0}/${summary?.tasksTotal ?? 0} tasks`} tone="teal" icon={<CheckCircle2 className="h-4 w-4" />} />
         <StatCard label="Direct care" value={summary ? formatMinutes(summary.directCareMin) : "—"} hint="Timestamped" icon={<Timer className="h-4 w-4" />} />
@@ -317,16 +305,6 @@ function ShiftInner() {
         </div>
 
         <div className="space-y-4">
-          <div className="relative mb-3 h-32 overflow-hidden rounded-2xl sm:h-36">
-            <Image
-              src="/photos/a-corridor-night.jpg"
-              alt=""
-              fill
-              className="object-cover"
-              priority
-              sizes="(max-width: 1024px) 100vw, 420px"
-            />
-          </div>
           <section className="card p-5">
             <h2 className="text-base font-bold text-ink">Shift facts</h2>
             {summary ? (

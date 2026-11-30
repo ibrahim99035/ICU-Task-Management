@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
   ArrowRight,
+  CalendarDays,
   CheckCircle2,
   ClipboardCheck,
   Download,
@@ -100,15 +101,7 @@ function SummaryInner() {
     return (
       <AppShell title="Shift summary" subtitle="No shift on this device">
         <EmptyState
-          icon={
-            <Image
-              src="/photos/d-monitor.jpg"
-              alt=""
-              width={48}
-              height={48}
-              className="object-cover rounded-xl opacity-90"
-            />
-          }
+          icon={<CalendarDays className="h-6 w-6" />}
           title="Nothing to summarise yet"
           body="Start a demo shift to create tasks, then end it to see the timestamp-based summary."
           action={<Link className="btn-primary" href="/shift-start">Start a shift</Link>}
@@ -232,16 +225,6 @@ function SummaryInner() {
         </div>
 
         <div className="space-y-4">
-          <div className="relative mb-3 h-32 overflow-hidden rounded-2xl sm:h-36">
-            <Image
-              src="/photos/f-med-tray.jpg"
-              alt=""
-              fill
-              className="object-cover"
-              priority
-              sizes="(max-width: 1024px) 100vw, 420px"
-            />
-          </div>
           <section className="card p-5">
             <h2 className="text-base font-bold text-ink">Shift facts</h2>
             <dl className="mt-3 space-y-2 text-sm">

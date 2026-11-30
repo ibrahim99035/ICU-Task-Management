@@ -23,3 +23,6 @@ ios/
 
 # Browser tool snapshots
 .playwright-mcp/
+
+# local browser verification captures
+screenshots/
