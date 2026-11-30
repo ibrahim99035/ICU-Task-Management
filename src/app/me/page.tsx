@@ -116,7 +116,7 @@ export default function MePage() {
                 priority
                 sizes="(max-width: 1024px) 100vw, 520px"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-ink/95 via-ink/70 to-ink/25" aria-hidden />
+              <div className="absolute inset-0 bg-gradient-to-r from-ink/95 via-ink/65 to-ink/10" aria-hidden />
               <div className="relative">
                 <div className="flex items-center gap-3">
                   <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white/10 text-lg font-bold text-teal-200">

@@ -169,6 +169,16 @@ export default function HandoverPage() {
         />
       ) : (
         <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
+          <div className="relative mb-1 h-28 overflow-hidden rounded-2xl sm:h-36 lg:col-span-2">
+            <Image
+              src="/photos/b-banner.jpg"
+              alt=""
+              fill
+              className="object-cover"
+              priority
+              sizes="(max-width: 1024px) 100vw, 1100px"
+            />
+          </div>
           <div className="space-y-3">
             {existing ? (
               <InlineAlert tone="success" title="Handover already finalized">
@@ -228,17 +238,6 @@ export default function HandoverPage() {
                 </button>
               </div>
             )}
-          </div>
-
-          <div className="relative mb-3 h-32 overflow-hidden rounded-2xl sm:h-36">
-            <Image
-              src="/photos/b-banner.jpg"
-              alt=""
-              fill
-              className="object-cover"
-              priority
-              sizes="(max-width: 1024px) 100vw, 420px"
-            />
           </div>
 
           <div className="space-y-3">
