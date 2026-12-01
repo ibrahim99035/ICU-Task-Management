@@ -93,7 +93,7 @@ export function TaskCard({
           <button
             type="button"
             onClick={() => void run(() => onMove("up"))}
-            className="grid h-7 w-7 place-items-center rounded-lg text-slate-300 hover:bg-slate-100 hover:text-slate-600 disabled:opacity-30 disabled:hover:bg-transparent"
+            className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-25 disabled:hover:bg-transparent"
             aria-label={`Move ${task.title} up`}
             title="Move up within this tier and urgency group"
             disabled={busy || !canMoveUp}
@@ -103,7 +103,7 @@ export function TaskCard({
           <button
             type="button"
             onClick={() => void run(() => onMove("down"))}
-            className="grid h-7 w-7 place-items-center rounded-lg text-slate-300 hover:bg-slate-100 hover:text-slate-600 disabled:opacity-30 disabled:hover:bg-transparent"
+            className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-25 disabled:hover:bg-transparent"
             aria-label={`Move ${task.title} down`}
             title="Move down within this tier and urgency group"
             disabled={busy || !canMoveDown}
