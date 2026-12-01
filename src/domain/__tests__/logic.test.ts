@@ -156,6 +156,58 @@ describe("sortTasks", () => {
     const sorted = sortTasks(tasks, T0 + 4 * MIN).map((t) => t.id);
     expect(sorted).toEqual(["pinned", "t1", "t2-late", "t2-tie-a", "t2-tie-b", "t2-early", "t3"]);
   });
+
+  it("uses the manual rank inside a tier", () => {
+    const tasks: Task[] = [
+      { ...base, id: "first", tier: 2, plannedFrom: T0 + 1 * MIN, plannedTo: T0 + 11 * MIN },
+      { ...base, id: "second", tier: 2, plannedFrom: T0 + 2 * MIN, plannedTo: T0 + 12 * MIN },
+      { ...base, id: "third", tier: 2, plannedFrom: T0 + 3 * MIN, plannedTo: T0 + 13 * MIN },
+    ];
+    const reordered = tasks.map((task) =>
+      task.id === "third" ? { ...task, manualRank: 0 } : { ...task, manualRank: task.id === "first" ? 1 : 2 },
+    );
+    expect(sortTasks(reordered, T0).map((t) => t.id)).toEqual(["third", "first", "second"]);
+  });
+
+  it("never lets a lower tier overtake a higher tier, whatever the rank", () => {
+    const tasks: Task[] = [
+      { ...base, id: "t3", tier: 3, manualRank: 0, plannedFrom: T0 + 1 * MIN, plannedTo: T0 + 11 * MIN },
+      { ...base, id: "t1", tier: 1, manualRank: 9, plannedFrom: T0 + 50 * MIN, plannedTo: T0 + 60 * MIN },
+    ];
+    expect(sortTasks(tasks, T0).map((t) => t.id)).toEqual(["t1", "t3"]);
+  });
+
+  it("keeps overdue work ahead of a manually ranked peer, whatever the rank", () => {
+    const tasks: Task[] = [
+      { ...base, id: "later", tier: 2, manualRank: 0, plannedFrom: T0 + 20 * MIN, plannedTo: T0 + 30 * MIN },
+      { ...base, id: "overdue", tier: 2, manualRank: 1, plannedFrom: T0, plannedTo: T0 + 5 * MIN },
+    ];
+    expect(sortTasks(tasks, T0 + 10 * MIN).map((t) => t.id)).toEqual(["overdue", "later"]);
+  });
+});
+
+describe("manual reordering", () => {
+  it("replays to the same order from the event log", () => {
+    const events = [
+      created("a", 2, T0 + 1 * MIN, T0 + 11 * MIN),
+      created("b", 2, T0 + 2 * MIN, T0 + 12 * MIN),
+      created("c", 2, T0 + 3 * MIN, T0 + 13 * MIN),
+      ev("TASK_REORDERED", T0 + 5 * MIN, { taskId: "c", payload: { rank: 0 } }),
+      ev("TASK_REORDERED", T0 + 5 * MIN, { taskId: "a", payload: { rank: 1 } }),
+      ev("TASK_REORDERED", T0 + 5 * MIN, { taskId: "b", payload: { rank: 2 } }),
+    ];
+    const state = reduce(events);
+    expect(sortTasks(Object.values(state.tasks), T0 + 6 * MIN).map((t) => t.id)).toEqual(["c", "a", "b"]);
+  });
+
+  it("refuses to reorder a completed task", () => {
+    const events = [
+      created("done", 2, T0 + 1 * MIN, T0 + 11 * MIN),
+      completed("done", T0 + 2 * MIN, true),
+      ev("TASK_REORDERED", T0 + 3 * MIN, { taskId: "done", payload: { rank: 0 } }),
+    ];
+    expect(() => reduce(events)).toThrow(DomainError);
+  });
 });
 
 describe("state machine", () => {

@@ -6,6 +6,7 @@ import Link from "next/link";
 import {
   Activity,
   ArrowLeft,
+  ArrowUpDown,
   CheckCircle2,
   ClipboardCheck,
   Clock3,
@@ -446,6 +447,7 @@ function eventIcon(type: string) {
   if (type === "TASK_MISSED") return XCircle;
   if (type === "TASK_DEFERRED" || type === "TASK_RESCHEDULED") return TimerReset;
   if (type === "TASK_EDITED") return Pencil;
+  if (type === "TASK_REORDERED") return ArrowUpDown;
   if (type === "EMERGENCY_STARTED" || type === "EMERGENCY_ENDED") return Siren;
   if (type === "INTERRUPTION_LOGGED") return MessageSquare;
   if (type === "HANDOVER_FINALIZED") return ClipboardCheck;
@@ -467,6 +469,7 @@ function eventLabel(event: DomainEvent, titles: Map<string, string>): string {
     case "TASK_DEFERRED": return `Deferred: ${task}`;
     case "TASK_RESCHEDULED": return `Rescheduled: ${task}`;
     case "TASK_EDITED": return `Edited task: ${task}${typeof payload.note === "string" && payload.note ? " (note added)" : ""}`;
+    case "TASK_REORDERED": return `Reordered queue: ${task}`;
     case "TASK_MISSED": return `Missed: ${task} (${String(payload.reason ?? "")})`;
     case "INTERRUPTION_LOGGED": return `Interruption: ${INTERRUPTION_LABELS[payload.reason as keyof typeof INTERRUPTION_LABELS] ?? String(payload.reason ?? "")}`;
     case "EMERGENCY_STARTED": return "Emergency started";

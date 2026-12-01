@@ -5,7 +5,9 @@ import {
   AlertTriangle,
   Check,
   CheckCircle2,
+  ChevronDown,
   ChevronRight,
+  ChevronUp,
   Clock3,
   MessageSquare,
   Pause,
@@ -34,6 +36,9 @@ export function TaskCard({
   onOpen,
   onEdit,
   onRemove,
+  onMove,
+  canMoveUp,
+  canMoveDown,
 }: {
   task: Task;
   now: number;
@@ -48,6 +53,9 @@ export function TaskCard({
   onOpen?: () => void;
   onEdit?: () => void;
   onRemove?: () => void;
+  onMove?: (direction: "up" | "down") => void;
+  canMoveUp?: boolean;
+  canMoveDown?: boolean;
 }) {
   const [busy, setBusy] = useState(false);
   const due = windowLabel(task.plannedFrom, task.plannedTo, now);
@@ -80,6 +88,30 @@ export function TaskCard({
       )}
     >
       <div className={cn("mt-1 h-10 w-1 shrink-0 rounded-full", running ? "bg-teal-500" : accent)} aria-hidden />
+      {onMove ? (
+        <div className="flex shrink-0 flex-col items-center justify-center gap-0.5">
+          <button
+            type="button"
+            onClick={() => void run(() => onMove("up"))}
+            className="grid h-7 w-7 place-items-center rounded-lg text-slate-300 hover:bg-slate-100 hover:text-slate-600 disabled:opacity-30 disabled:hover:bg-transparent"
+            aria-label={`Move ${task.title} up`}
+            title="Move up within this tier and urgency group"
+            disabled={busy || !canMoveUp}
+          >
+            <ChevronUp className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => void run(() => onMove("down"))}
+            className="grid h-7 w-7 place-items-center rounded-lg text-slate-300 hover:bg-slate-100 hover:text-slate-600 disabled:opacity-30 disabled:hover:bg-transparent"
+            aria-label={`Move ${task.title} down`}
+            title="Move down within this tier and urgency group"
+            disabled={busy || !canMoveDown}
+          >
+            <ChevronDown className="h-4 w-4" />
+          </button>
+        </div>
+      ) : null}
       <button
         type="button"
         onClick={onOpen}

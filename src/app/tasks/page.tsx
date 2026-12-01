@@ -43,6 +43,7 @@ import {
   pauseTask,
   pinTask,
   removeTask,
+  reorderTask,
   resumeTask,
   startTask,
 } from "@/lib/actions";
@@ -153,7 +154,7 @@ function TasksInner() {
   return (
     <AppShell
       title="Task queue"
-      subtitle={`${shift.unitName ?? "Unassigned"} · ${counts.open} open · ${counts.overdue} overdue · sorted by tier then due time`}
+      subtitle={`${shift.unitName ?? "Unassigned"} · ${counts.open} open · ${counts.overdue} overdue · tier first, then your order, then due time`}
       activeOverride="/tasks"
       actions={
         <>
@@ -230,26 +231,45 @@ function TasksInner() {
 
       <div className="space-y-2">
         {filtered.length ? (
-          filtered.map((task) => (
-            <TaskCard
-              key={task.id}
-              task={task}
-              now={now}
-              elapsedMs={runningElapsed(events, task, now)}
-              onStart={() => guard(() => startTask(task.id))}
-              onPause={() => guard(() => pauseTask(task.id))}
-              onResume={() => guard(() => resumeTask(task.id))}
-              onDone={() => guard(() => completeTask(task.id))}
-              onTickDone={task.status === "planned" ? () => setTickTarget(task) : undefined}
-              onPin={() => guard(() => pinTask(task.id, !task.pinned))}
-              onOpen={() => setDetailId(task.id)}
-              onEdit={() => setEditTarget(task)}
-              onRemove={() => {
-                setRemoveTarget(task);
-                setRemoveOpen(true);
-              }}
-            />
-          ))
+          filtered.map((task, index) => {
+            const previous = filtered[index - 1];
+            const following = filtered[index + 1];
+            const movable =
+              ["planned", "in_progress", "paused"].includes(task.status) && !task.pinned;
+            return (
+              <TaskCard
+                key={task.id}
+                task={task}
+                now={now}
+                elapsedMs={runningElapsed(events, task, now)}
+                onStart={() => guard(() => startTask(task.id))}
+                onPause={() => guard(() => pauseTask(task.id))}
+                onResume={() => guard(() => resumeTask(task.id))}
+                onDone={() => guard(() => completeTask(task.id))}
+                onTickDone={task.status === "planned" ? () => setTickTarget(task) : undefined}
+                onPin={() => guard(() => pinTask(task.id, !task.pinned))}
+                onMove={movable ? (direction) => guard(() => reorderTask(task.id, direction)) : undefined}
+                canMoveUp={Boolean(
+                  previous &&
+                    previous.tier === task.tier &&
+                    !previous.pinned &&
+                    isOverdue(previous, now) === isOverdue(task, now),
+                )}
+                canMoveDown={Boolean(
+                  following &&
+                    following.tier === task.tier &&
+                    !following.pinned &&
+                    isOverdue(following, now) === isOverdue(task, now),
+                )}
+                onOpen={() => setDetailId(task.id)}
+                onEdit={() => setEditTarget(task)}
+                onRemove={() => {
+                  setRemoveTarget(task);
+                  setRemoveOpen(true);
+                }}
+              />
+            );
+          })
         ) : (
           <EmptyState
             icon={<Search className="h-6 w-6" />}

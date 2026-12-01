@@ -139,6 +139,7 @@ const EVENT_PRIORITY: Record<DomainEvent["type"], number> = {
   TASK_CREATED: 1,
   TASK_RESCHEDULED: 2,
   TASK_EDITED: 2,
+  TASK_REORDERED: 2,
   TASK_TIME_LOGGED: 2,
   EMERGENCY_STARTED: 2,
   TASK_STARTED: 3,
@@ -343,6 +344,15 @@ export function reduce(input: DomainEvent[]): ReducedState {
         if (event.payload.note !== undefined) task.note = event.payload.note;
         break;
       }
+      case "TASK_REORDERED": {
+        const task = event.taskId ? state.tasks[event.taskId] : undefined;
+        if (!task) throw new DomainError(`Unknown task ${event.taskId ?? "(none)"}`);
+        if (["done", "missed", "removed"].includes(task.status)) {
+          throw new DomainError("Completed, missed or removed tasks cannot be reordered");
+        }
+        task.manualRank = event.payload.rank;
+        break;
+      }
       case "TIME_CORRECTED":
         // Applied in the correction pass; originals stay untouched in the event log.
         break;
@@ -415,6 +425,14 @@ export function sortTasks(tasks: Task[], now: number): Task[] {
     const aOverdue = isOverdue(a, now);
     const bOverdue = isOverdue(b, now);
     if (aOverdue !== bOverdue) return aOverdue ? -1 : 1;
+    // Manual order is scoped to one tier and one overdue bucket: a nurse can
+    // reorder peers, but overdue work keeps its lead and a lower tier can never
+    // jump above a higher one.
+    if (a.manualRank !== undefined || b.manualRank !== undefined) {
+      if (a.manualRank === undefined) return 1;
+      if (b.manualRank === undefined) return -1;
+      if (a.manualRank !== b.manualRank) return a.manualRank - b.manualRank;
+    }
     if (aOverdue && bOverdue && a.plannedTo !== b.plannedTo) return a.plannedTo - b.plannedTo;
     if (a.plannedFrom !== b.plannedFrom) return a.plannedFrom - b.plannedFrom;
     if (a.plannedTo !== b.plannedTo) return a.plannedTo - b.plannedTo;

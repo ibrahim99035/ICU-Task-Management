@@ -6,6 +6,7 @@ import {
   confirmReschedule as confirmRescheduleEvent,
   endEmergency as endEmergencyDomain,
   isShiftExpired,
+  isOverdue,
   isTaskEditable,
   MAX_SHIFT_HOURS,
   MAX_SHIFT_MS,
@@ -13,6 +14,7 @@ import {
   SHIFT_HANDOVER_ID,
   nextRecurringTask,
   reduce,
+  sortTasks,
   startEmergency as startEmergencyDomain,
   type AppConfig,
   type DomainEvent,
@@ -180,6 +182,53 @@ export async function editTask(taskId: string, patch: TaskEditPatch): Promise<vo
   await appendEvents([
     base("TASK_EDITED", shift, Date.now(), patch, { bedId: task.bedId, taskId: task.id }),
   ]);
+}
+
+const REORDERABLE_STATUSES = new Set<Task["status"]>(["planned", "in_progress", "paused"]);
+
+/**
+ * Swap a task with its neighbour inside the same tier.
+ *
+ * Ranks are only meaningful within a tier, so a nurse can reorder peers but can
+ * never pull tier 3 above tier 1. Pinned tasks are skipped: they are already
+ * forced to the top, so moving past one would look like a no-op.
+ */
+export async function reorderTask(taskId: string, direction: "up" | "down"): Promise<void> {
+  const task = await getTask(taskId);
+  if (!task) throw new Error("Task not found");
+  if (!REORDERABLE_STATUSES.has(task.status)) {
+    throw new Error("Only open tasks can be reordered");
+  }
+  if (task.pinned) throw new Error("Pinned tasks are already at the top of their tier");
+  const shift = await db().shifts.get(task.shiftId);
+  if (!shift) throw new Error("Shift not found");
+
+  const now = Date.now();
+  const overdue = isOverdue(task, now);
+  const peers = sortTasks(
+    (await db().tasks.where("shiftId").equals(task.shiftId).toArray()).filter(
+      (row) =>
+        row.tier === task.tier &&
+        !row.pinned &&
+        REORDERABLE_STATUSES.has(row.status) &&
+        isOverdue(row, now) === overdue,
+    ),
+    now,
+  );
+
+  const index = peers.findIndex((row) => row.id === task.id);
+  const target = direction === "up" ? index - 1 : index + 1;
+  if (index < 0 || target < 0 || target >= peers.length) return;
+
+  const ordered = [...peers];
+  [ordered[index], ordered[target]] = [ordered[target], ordered[index]];
+
+  const events = ordered.flatMap((row, rank) =>
+    row.manualRank === rank
+      ? []
+      : [base("TASK_REORDERED", shift, now, { rank }, { bedId: row.bedId, taskId: row.id })],
+  );
+  await appendEvents(events);
 }
 
 export async function removeTask(taskId: string, reason = ""): Promise<void> {

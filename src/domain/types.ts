@@ -88,6 +88,7 @@ export const EVENT_TYPES = [
   "TASK_DEFERRED",
   "TASK_RESCHEDULED",
   "TASK_EDITED",
+  "TASK_REORDERED",
   "TASK_TIME_LOGGED",
   "TASK_MISSED",
   "TASK_REMOVED",
@@ -162,6 +163,15 @@ export const taskEditedPayload = z
     path: ["title"],
   });
 export type TaskEditPatch = z.infer<typeof taskEditedPayload>;
+/**
+ * Manual queue position inside a tier. The sort applies it only after the tier
+ * and overdue comparisons, so a nurse can reorder peers but can never pull a
+ * lower tier above a higher one or push overdue work down.
+ */
+export const taskReorderedPayload = z.object({
+  rank: z.number().int().min(0).max(999),
+});
+export type TaskReorderPayload = z.infer<typeof taskReorderedPayload>;
 export const taskTimeLoggedPayload = z
   .object({
     startedAt: iso,
@@ -227,6 +237,12 @@ export const domainEventSchema = z.discriminatedUnion("type", [
   }),
   z.object({ ...base, type: z.literal("TASK_MISSED"), payload: taskMissedPayload }),
   z.object({ ...base, type: z.literal("TASK_REMOVED"), payload: taskRemovedPayload }),
+  z.object({
+    ...base,
+    type: z.literal("TASK_REORDERED"),
+    payload: taskReorderedPayload,
+    taskId: z.string().min(1),
+  }),
   z.object({ ...base, type: z.literal("TIME_CORRECTED"), payload: timeCorrectedPayload }),
   z.object({ ...base, type: z.literal("INTERRUPTION_LOGGED"), payload: interruptionPayload }),
   z.object({ ...base, type: z.literal("EMERGENCY_STARTED"), payload: emergencyStartedPayload, bedId: z.string().min(1) }),
@@ -269,6 +285,8 @@ export type Task = {
   timeLogs?: TaskTimeLog[];
   pinned: boolean;
   needsAttention: boolean;
+  /** Manual position inside the task's tier. Set by TASK_REORDERED. */
+  manualRank?: number;
   note?: string;
 };
 
