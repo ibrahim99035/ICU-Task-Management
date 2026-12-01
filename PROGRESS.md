@@ -8,6 +8,7 @@
 ## P2 — Offline nurse flow (done)
 - Dexie schema, Zustand app store, outbox sync, projection, actions.
 - Login, self-registration for nurse accounts, shift start (backdated demo option), bed board, task queue, task detail/correction, edit/note on unfinished tasks, active timer bar, interruptions, quick add.
+- Manual queue reordering with up/down arrows on the task card (`TASK_REORDERED` + `manualRank`); the rank applies inside a tier and outside the overdue bucket only, so tier and overdue safety rules still win.
 - Emergency start/end with tier 1–2 protection, tier 3–4 deferral, reschedule review, deferred queue filter.
 - Handover snapshot/finalize/copy/share/print, shift summary with SVG/CSS charts, manual review display, SUS/raw TLX forms, privacy screen.
 
